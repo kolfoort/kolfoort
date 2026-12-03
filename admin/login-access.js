@@ -10,7 +10,7 @@ export async function loginAccess(db){
  }
  if(!security.allowed){
   const factors=checked(await db.auth.mfa.listFactors());
-  const verified=(factors.totp||[]).filter(f=>f.status==='verified');
+  const verified=(factors.totp||[]).filter(f=>f.status==='verified').sort((a,b)=>{const first=Date.parse(a.created_at),second=Date.parse(b.created_at);return Number.isFinite(first)&&Number.isFinite(second)?first-second:0;});
   const factor=verified[0];
   if(!factor)throw Error('Je account vereist aanvullende beveiliging. Rond de bestaande accountbeveiliging eerst af in je VIP-account.');
   return {step:'mfa',factorId:factor.id,factors:verified.map(f=>({id:f.id,name:f.friendly_name||'VIP Capital authenticator'}))};
