@@ -7,7 +7,7 @@ export const Billing={
   const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.102.0');db=createClient(config.url,config.publishableKey,{auth:{storage:portalStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {session}=checked(await db.auth.getSession());if(!session){location.replace('./login.html');return false;}
   const security=checked(await db.rpc('my_portal_security'));if(!security?.active)throw Error('Je account is niet actief.');if(!security.allowed){location.replace('./login.html');return false;}
-  member=checked(await db.from('portal_members').select('user_id,email,is_admin,active').eq('user_id',session.user.id).single());if(!member.active||!member.is_admin)throw Error('Deze administratie is alleen toegankelijk voor actieve administratiebeheerders.');
+  member=checked(await db.from('portal_members').select('user_id,email,is_admin,active').eq('user_id',session.user.id).maybeSingle());if(!member?.active||!member.is_admin)throw Error('Deze administratie is alleen toegankelijk voor actieve administratiebeheerders.');
   db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){document.getElementById('billing-app').hidden=true;window.dispatchEvent(new Event('billing-signout'));raw=null;revision=null;location.replace('./login.html')}});
   document.getElementById('access-error').hidden=true;document.getElementById('billing-app').hidden=false;return true;
  },
