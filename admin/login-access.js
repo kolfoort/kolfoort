@@ -10,9 +10,10 @@ export async function loginAccess(db){
  }
  if(!security.allowed){
   const factors=checked(await db.auth.mfa.listFactors());
-  const factor=factors.totp?.find(f=>f.status==='verified');
+  const verified=(factors.totp||[]).filter(f=>f.status==='verified');
+  const factor=verified[0];
   if(!factor)throw Error('Je account vereist aanvullende beveiliging. Rond de bestaande accountbeveiliging eerst af in je VIP-account.');
-  return {step:'mfa',factorId:factor.id};
+  return {step:'mfa',factorId:factor.id,factors:verified.map(f=>({id:f.id,name:f.friendly_name||'VIP Capital authenticator'}))};
  }
  const member=checked(await db.from('portal_members').select('active,is_admin').eq('user_id',session.user.id).maybeSingle());
  if(!member?.active||!member.is_admin)throw Error('Je account heeft geen toegang tot de administratie.');
