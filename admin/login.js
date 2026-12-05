@@ -1,7 +1,7 @@
-import {verifyAuthenticator} from './verify-authenticator.js?v=mfa-choice-20261203';
-import {loginAccess} from './login-access.js?v=mfa-choice-20261203';
-import {config} from './portal-config.js';
-import {portalStorage} from './portal-session.js?v=20261203';
+import {verifyAuthenticator} from './verify-authenticator.js?v=20261205-hours1';
+import {loginAccess} from './login-access.js?v=20261205-hours1';
+import {config} from './portal-config.js?v=20261205-hours1';
+import {portalStorage} from './portal-session.js?v=20261205-hours1';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.102.0';
 const db=createClient(config.url,config.publishableKey,{auth:{storage:portalStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);let factorId;
@@ -17,8 +17,8 @@ async function finish(){
 }
 
 async function run(form,fn){$('error').hidden=true;const button=form.querySelector('button[type="submit"]');button.disabled=true;try{await fn()}catch(error){$('error').textContent=error.message;$('error').hidden=false}finally{button.disabled=false}}
-$('remember').checked=localStorage.getItem('vip-remember-device')==='yes';
-$('login').onsubmit=e=>{e.preventDefault();run($('login'),async()=>{if($('remember').checked)localStorage.setItem('vip-remember-device','yes');else localStorage.removeItem('vip-remember-device');checked(await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value}));$('password').value='';await finish()})};
+$('remember').checked=localStorage.getItem('nexora-hours-remember-device')==='yes';
+$('login').onsubmit=e=>{e.preventDefault();run($('login'),async()=>{if($('remember').checked)localStorage.setItem('nexora-hours-remember-device','yes');else localStorage.removeItem('nexora-hours-remember-device');checked(await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value}));$('password').value='';await finish()})};
 $('mfa').onsubmit=e=>{e.preventDefault();run($('mfa'),async()=>{
  const code=$('code').value.replace(/\s/g,'');$('code').value='';
  await verifyAuthenticator(db,$('factor').value,code);

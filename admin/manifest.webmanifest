@@ -1,6 +1,6 @@
 {
   "id": "/admin/",
-  "name": "Kolfoort \u00b7 Uren & facturen",
+  "name": "Kolfoort · Urenregistratie",
   "short_name": "Kolfoort",
   "lang": "nl-NL",
   "start_url": "/admin/#hours",
