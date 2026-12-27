@@ -19,3 +19,5 @@
 .contact-legal,.contact-legal small{font-size:15px;line-height:1.5;color:#ccc}.contact-legal a{padding:4px 0}
 
 .kolfoort-whatsapp{position:fixed;right:26px;bottom:26px;z-index:30;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 24px #0003;border:2px solid #fff;transition:background .2s,transform .2s}.kolfoort-whatsapp svg{width:32px;height:32px}.kolfoort-whatsapp:hover{background:#128c4a;transform:translateY(-2px)}.contact-legal{padding-right:44px}@media(max-width:740px){.kolfoort-whatsapp{width:54px;height:54px;right:18px;bottom:18px}.contact-legal{padding-right:0;padding-bottom:32px}}@media(prefers-reduced-motion:reduce){.kolfoort-whatsapp{transition:none}}
+
+.menu{color:var(--ink);-webkit-text-fill-color:var(--ink);-webkit-appearance:none;appearance:none}
