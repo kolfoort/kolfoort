@@ -19,6 +19,6 @@ document.addEventListener('visibilitychange',sync);
 (()=>{
 const v=document.querySelector('.hero-video'),title=document.querySelector('.hero-sector'),detail=document.querySelector('.hero-sector-detail');
 if(!v||!title||!detail)return;
-function sector(){const t=v.currentTime;title.textContent=t>=44.6?'SECURE CONNECTIVITY':t>=40?'ENERGY':t>=30?'METALS':t>=15?'PRECIOUS METALS':t>=10?'SUGAR':'AGRICULTURE';detail.textContent=t>=44.6?'QVN':t>=40?'Handled by Nexora International':'';}
+function sector(){const t=v.currentTime;title.textContent=t>=44.375?'SECURE CONNECTIVITY':t>=40?'ENERGY':t>=30?'METALS':t>=15?'PRECIOUS METALS':t>=10?'SUGAR':'AGRICULTURE';detail.textContent=t>=44.375?'QVN':t>=40?'Handled by Nexora International':'';}
 v.addEventListener('timeupdate',sector);v.addEventListener('loadedmetadata',sector);
 })();
