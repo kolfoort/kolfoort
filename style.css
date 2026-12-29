@@ -30,3 +30,27 @@
 .commodity-panel{background:#f4f4f1;border:1px solid #e6e6e1;border-radius:26px;padding:48px 52px}.commodity-heading{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}.commodity-heading h2{font-size:clamp(30px,3vw,40px);line-height:1.15;letter-spacing:-1.3px;margin:0}.commodity-heading>p{font-size:16px;line-height:1.75;color:#626262;margin:0;max-width:560px}.commodity-sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:36px 0;padding:30px 0;border-top:1px solid #dcdcd5;border-bottom:1px solid #dcdcd5}.commodity-sectors>div+div{border-left:1px solid #dcdcd5;padding-left:32px}.commodity-sectors h3{font-size:20px;letter-spacing:-.4px;margin:0 0 10px}.commodity-sectors p{font-size:15px;line-height:1.6;color:#666;margin:0}.commodity-bottom{display:flex;align-items:center;justify-content:space-between;gap:30px}.commodity-bottom .button{font-size:14px;min-height:48px}.commodity-bottom p{font-size:14px;line-height:1.6;color:#666;max-width:350px;margin:0}.commodity-bottom p a{font-weight:600;color:#151515;text-decoration:underline;text-underline-offset:4px}@media(max-width:740px){.commodity-panel{padding:30px 26px;border-radius:21px}.commodity-heading{grid-template-columns:1fr;gap:20px}.commodity-sectors{grid-template-columns:1fr;gap:22px;margin:26px 0;padding:24px 0}.commodity-sectors>div+div{border-left:0;padding-left:0}.commodity-bottom{align-items:flex-start;flex-direction:column;gap:24px}.commodity-heading h2{font-size:32px}}
 
 .commodity-panel{background:#191919;border-color:#191919;color:#fff}.commodity-heading>p,.commodity-sectors p,.commodity-bottom p{color:#c5c5c5}.commodity-sectors{border-color:#ffffff26}.commodity-sectors>div+div{border-color:#ffffff26}.commodity-bottom p a{color:#fff}
+
+/* Commodity cards: a quieter, visual overview with aligned enquiry details. */
+.commodity-panel{padding:42px;border-radius:26px;background:#191919}
+.commodity-heading{grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.commodity-kicker{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--orange);margin:0 0 14px}
+.commodity-heading h2{font-size:clamp(32px,3.2vw,44px);letter-spacing:-1.6px}
+.commodity-heading>p{font-size:15px;line-height:1.75;max-width:500px}
+.commodity-sectors{gap:20px;margin:32px 0 26px;padding:0;border:0}
+.commodity-sectors>div,.commodity-sectors>div+div{padding:0;border:1px solid #ffffff20;background:#232323;border-radius:16px;overflow:hidden}
+.commodity-art{height:166px;position:relative;display:flex;align-items:center;justify-content:center;color:#ffad59;background:radial-gradient(ellipse at 50% 120%,#ff850a1f,transparent 70%),linear-gradient(135deg,#ffffff06,transparent);border-bottom:1px solid #ffffff10}
+.commodity-art>span{position:absolute;inset:18px auto auto 20px;font-size:11px;letter-spacing:2px;color:#a6a6a6}
+.commodity-art svg{width:98px;height:98px}
+.commodity-card-copy{padding:24px}
+.commodity-sectors h3{font-size:22px;letter-spacing:-.6px;margin-bottom:10px}
+.commodity-sectors p{font-size:14px;line-height:1.7}
+.commodity-card{transition:border-color .2s,box-shadow .2s}
+.commodity-card:hover{border-color:#ff850a80;box-shadow:0 0 24px #ff850a12}
+.commodity-bottom{border-top:1px solid #ffffff20;padding-top:26px;gap:24px}
+.commodity-bottom p{max-width:none;font-size:13px;line-height:1.8;color:#a9a9a9}
+.commodity-bottom p strong{font-size:16px;color:#fff;font-weight:600}
+.commodity-bottom .button{margin:0;white-space:nowrap;transform:none}
+@media(max-width:900px){.commodity-panel{padding:32px}.commodity-card-copy{padding:20px}.commodity-sectors{gap:14px}.commodity-sectors h3{font-size:20px}}
+@media(max-width:740px){.commodity-panel{padding:28px 22px;border-radius:21px}.commodity-heading{grid-template-columns:1fr;gap:18px}.commodity-heading h2{font-size:34px}.commodity-sectors{grid-template-columns:1fr;gap:16px;margin:26px 0}.commodity-sectors>div{display:grid;grid-template-columns:100px 1fr;align-items:stretch}.commodity-art{height:auto;min-height:130px;border:0;border-inline-end:1px solid #ffffff10}.commodity-art>span{inset:12px auto auto 12px;font-size:10px}.commodity-art svg{width:70px;height:70px}.commodity-card-copy{padding:24px 18px}.commodity-sectors h3{font-size:20px}.commodity-bottom{flex-direction:column;align-items:stretch;gap:18px;padding-top:24px}.commodity-bottom .button{width:100%;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.commodity-card{transition:none}}
